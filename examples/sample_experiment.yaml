@@ -1,0 +1,4 @@
+problem_sizes: [32, 64, 128, 256]
+window_sizes: [16, 32, 64, 128, 256]
+noise_values: [0.01, 0.03]
+trials: 30

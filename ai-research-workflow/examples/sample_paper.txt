@@ -1,0 +1,39 @@
+Adaptive Window Scheduling for Batch-Oriented Experiment Pipelines
+
+Abstract
+This technical note studies an adaptive window scheduling method for batch-oriented experiment pipelines.
+The central problem is how to allocate a finite processing window when the problem size changes across tasks.
+A fixed window is simple, but it may waste resources when the problem size is small and may reduce success rate
+when the problem size is large. The proposed method updates the window according to observed load and uses a
+lightweight feedback rule to balance throughput and stability.
+
+1. Introduction
+Large-scale engineering experiments often require repeated parameter scanning, simulation, and result aggregation.
+A common baseline uses a fixed window size for all tasks. However, the mismatch between task scale and window size
+can lead to unstable performance. This document presents a simple adaptive method and describes how to reproduce it.
+
+2. Problem Definition
+Input: problem size n, initial window size w, uncertainty level noise, and number of trials T.
+Output: mean success score, standard deviation, and relative gain over a fixed-window baseline.
+The objective is to maximize Score(n, w) while keeping the window update rule simple.
+
+3. Method
+Algorithm 1: Adaptive Window Scheduling
+Input: n, w, alpha
+Output: adjusted window w'
+Step 1: Estimate load factor rho = n / w.
+Step 2: If rho is larger than 1, increase the window.
+Step 3: If rho is smaller than 1, shrink the window.
+Step 4: Return w' = alpha * w + (1 - alpha) * n.
+
+The core equation is:
+w' = alpha * w + (1 - alpha) * n
+
+4. Experiment Setup
+The experiment scans problem_size in {32, 64, 128, 256} and window_size in {16, 32, 64, 128, 256}.
+Each configuration is evaluated for T = 30 trials. The baseline method keeps the original window unchanged.
+The adaptive method adjusts the window before computing the score.
+
+5. Expected Observation
+When the initial window is far from the problem size, the adaptive method should improve the mean score.
+When the initial window is already close to the problem size, both methods should perform similarly.

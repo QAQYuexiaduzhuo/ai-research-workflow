@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-research-workflow"
+version = "0.1.0"
+description = "A minimal AI-assisted research workflow for paper parsing, code generation, simulation, and report drafting."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+  { name = "Your Name" }
+]
+dependencies = [
+  "requests>=2.31.0",
+  "PyYAML>=6.0.1",
+  "pypdf>=4.0.0"
+]
+
+[project.scripts]
+airw = "ai_research_workflow.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
